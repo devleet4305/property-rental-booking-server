@@ -37,15 +37,22 @@ const allowedOrigins = [
   process.env.CLIENT_URL
 ].filter(Boolean);
 
+// This frontend project's own Vercel per-deployment / preview URLs
+const allowedOriginPatterns = [
+  /^https:\/\/property-rental-booking-client-[a-z0-9]+\.vercel\.app$/,
+  /^https:\/\/property-rental-booking-client-git-[a-z0-9-]+\.vercel\.app$/,
+];
+
 app.use(cors({
   origin: function(origin, callback) {
     // Allow requests with no origin (like mobile apps or curl requests)
     if (!origin) return callback(null, true);
 
-    if (allowedOrigins.indexOf(origin) !== -1) {
+    if (allowedOrigins.indexOf(origin) !== -1 || allowedOriginPatterns.some((re) => re.test(origin))) {
       callback(null, true);
     } else {
-      callback(new Error('Not allowed by CORS'));
+      // Clean deny: respond without CORS headers instead of a 500
+      callback(null, false);
     }
   },
   credentials: true,
