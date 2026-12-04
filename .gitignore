@@ -47,3 +47,10 @@ coverage/
 .claude/
 .vercel
 .env*
+
+# ai tooling
+.claude/
+CLAUDE.md
+AGENTS.md
+.cursorrules
+.windsurfrules
